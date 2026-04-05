@@ -1,0 +1,17 @@
+[Unit]
+Description=Autohire Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/autohire
+EnvironmentFile=/opt/autohire/.env
+ExecStart=/usr/bin/python3 -m autohire.cli run-forever
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/autohire/stdout.log
+StandardError=append:/var/log/autohire/stderr.log
+
+[Install]
+WantedBy=multi-user.target

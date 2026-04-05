@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.pytest_cache/
+.mypy_cache/
+
+data/*
+!data/sample_applicants.csv
+
+logs/*
+gitrepo/
+repo_push/
+sandbox_test/

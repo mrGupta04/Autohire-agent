@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  autohire:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: autohire-agent
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      - AUTOHIRE_DB_PATH=/app/data/autohire.db
+      - ENABLE_HEALTH_SERVER=true
+      - HEALTH_HOST=0.0.0.0
+      - HEALTH_PORT=8088
+    ports:
+      - "8088:8088"
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autohire-agent"
+version = "0.1.0"
+description = "Autonomous hiring pipeline with access, scoring, engagement, anti-cheat, and learning loops."
+requires-python = ">=3.11"
+dependencies = [
+  "playwright>=1.52.0",
+  "openai>=1.75.0",
+]
+
+[project.scripts]
+autohire = "autohire.cli:main"
